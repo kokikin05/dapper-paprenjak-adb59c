@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vincent Liu 刘赫咺 · Composer & Sound Designer</title>
+<meta name="description" content="Vincent Liu (刘赫咺): composer, sound designer and multi-instrumentalist. Game, film and advertising music, arrangements and scores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#top" class="brand"><span id="brandName"></span> <span class="zh" id="brandZh"></span></a>
+  <nav class="index" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#scores">Scores</a>
+    <a href="#about">About</a>
+    <a href="#credits">Credits</a>
+        <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1 class="sr">Vincent Liu 刘赫咺: composer, sound designer and arranger</h1>
+    <div class="eq-name" id="eqName" aria-hidden="true"></div>
+    <div class="hero-row">
+      <div class="hero-left">
+        <p class="hero-tag" id="heroTag"></p>
+        <div class="listen-row"><button class="listen mono" id="heroListen">▶ Listen — the name moves with the music</button><button class="listen mono" id="heroLm">Listen mode ⤢</button></div>
+      </div>
+      <p class="hero-meta mono" id="heroMeta"></p>
+      <figure class="hero-photo photo"><img id="heroPhoto" alt="Vincent Liu"></figure>
+    </div>
+  </section>
+
+  <section id="work" class="sec">
+    <h2 class="sec-h">Work</h2>
+    <div class="sec-body">
+    <div class="work-head mono"><span>No.</span><span>Title</span><div class="dd" id="dd"><button class="dd-btn mono" id="ddBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by type"><span id="ddLabel">All types</span><b id="ddCount"></b><i aria-hidden="true"></i></button><ul class="dd-menu" id="ddMenu" role="listbox" tabindex="-1" aria-label="Type"></ul></div><span>Media</span><span>Length</span><span></span></div>
+    <ol class="work" id="workList"></ol>
+    </div>
+  </section>
+
+  <section id="scores" class="sec">
+    <h2 class="sec-h">Scores</h2>
+    <div class="sec-body">
+    <p class="sec-sub mono">Sample pages · select a score to open it</p>
+    <ol class="score-index" id="scoreGrid"></ol>
+    </div>
+  </section>
+
+  <section id="about" class="sec">
+    <h2 class="sec-h">About</h2>
+    <div class="sec-body">
+    <div class="about">
+      <div class="bio" id="bio"></div>
+      <div class="carousel">
+        <div class="photos" id="photos"></div>
+        <div class="car-nav mono"><button id="carPrev" aria-label="Previous photo">←</button><span id="carCount">1 / 4</span><button id="carNext" aria-label="Next photo">→</button></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="credits" class="sec">
+    <h2 class="sec-h">Credits</h2>
+    <div class="sec-body">
+    <table class="table" id="creditTable"></table>
+    <h3 class="mono sub-h">Education</h3>
+    <table class="table" id="eduTable"></table>
+    </div>
+  </section>
+
+  <section id="contact" class="sec contact">
+    <h2 class="sec-h">Contact</h2>
+    <div class="sec-body">
+    <p class="mono lead">For scoring, sound design, arrangement and collaboration:</p>
+    <a class="email" id="email"></a>
+    <div class="contact-row">
+      <button class="btn mono" id="copyEmail">Copy email</button>
+      <span id="links"></span>
+    </div>
+    </div>
+  </section>
+
+  <footer class="foot mono"><span>© <span id="year"></span> Vincent Liu 刘赫咺</span><a href="#top">Back to top ↑</a></footer>
+</main>
+
+<div class="player" id="player" aria-hidden="true">
+  <button class="pp" id="pp" aria-label="Play">
+    <svg viewBox="0 0 24 24" class="i-play"><path d="M7 4v16l13-8z"/></svg>
+    <svg viewBox="0 0 24 24" class="i-pause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+  </button>
+  <div class="now"><b id="npTitle"></b><span class="mono" id="npKind"></span></div>
+  <canvas id="wave" aria-label="Waveform. Click to seek."></canvas>
+  <span class="mono time" id="npTime">0:00 / 0:00</span>
+  <button class="x mono" id="npExpand" aria-label="Open listen mode" title="Listen mode">⤢</button>
+  <button class="x mono" id="npClose" aria-label="Close player">✕</button>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<img class="peek" id="peek" alt="" aria-hidden="true">
+<div class="lm" id="lm" hidden role="dialog" aria-modal="true" aria-label="Listen mode">
+  <div class="lm-top mono"><span>Vincent Liu 刘赫咺 — Listen mode</span><button id="lmClose">Close ✕</button></div>
+  <div class="lm-main">
+    <div class="lm-now"><span class="mono" id="lmNo"></span><h2 id="lmTitle"></h2><p class="mono" id="lmKind"></p></div>
+    <ol class="lm-queue" id="lmQueue"></ol>
+  </div>
+  <canvas id="lmWave" aria-hidden="true"></canvas>
+  <div class="lm-bar">
+    <button class="lm-btn" id="lmPrev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button class="lm-btn lm-pp" id="lmPP" aria-label="Play or pause"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 4v16l13-8z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button class="lm-btn" id="lmNext" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <div class="lm-prog" id="lmProg" aria-label="Seek"><i id="lmFill"></i></div>
+    <span class="mono" id="lmTime">0:00 / 0:00</span>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""><button class="x mono" aria-label="Close">✕</button></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
